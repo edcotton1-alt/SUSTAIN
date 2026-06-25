@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Silence of Sustainability</title>
+<style>
+  :root {
+    --bg: #14130f;
+    --bg2: #1c1b16;
+    --ink: #f4f1e8;
+    --muted: #a8a496;
+    --faint: #6f6c61;
+    --line: rgba(244,241,232,0.12);
+    --corp: #8b80e6;
+    --corp-deep: #b3afff;
+    --cons: #3fc79e;
+    --cons-deep: #6fe0c0;
+    --heat: #e8593c;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--sans);
+    line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--heat); color: #fff; }
+
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--corp), var(--cons), var(--heat));
+    z-index: 200; transition: width 0.1s linear;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 28px; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ============ EXECUTIVE READ ============ */
+  .exec { position: relative; }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    align-items: flex-start; max-width: 760px; margin: 0 auto; padding: 10vh 28px 6vh;
+  }
+  .hero .kicker {
+    font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--heat); margin-bottom: 30px; font-weight: 600;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 8vw, 76px);
+    line-height: 1.02; letter-spacing: -1.5px; margin-bottom: 30px;
+  }
+  .hero h1 em { font-style: italic; color: var(--heat); }
+  .hero .sub {
+    font-size: clamp(18px, 2.8vw, 23px); color: var(--muted); max-width: 560px; line-height: 1.5;
+  }
+  .hero .meta {
+    margin-top: 44px; font-size: 13px; color: var(--faint);
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .hero .meta .tag { border: 1px solid var(--line); border-radius: 100px; padding: 5px 14px; }
+
+  .ebeat { max-width: 680px; margin: 0 auto; padding: 9vh 28px; }
+  .ebeat .en { font-family: var(--serif); font-size: 14px; color: var(--heat); letter-spacing: 1px; margin-bottom: 18px; }
+  .ebeat h2 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.12; letter-spacing: -0.5px; margin-bottom: 22px;
+  }
+  .ebeat h2 em { font-style: italic; }
+  .ebeat h2 .corp { color: var(--corp-deep); }
+  .ebeat h2 .cons { color: var(--cons-deep); }
+  .ebeat h2 .heat { color: var(--heat); }
+  .ebeat p { font-size: clamp(17px, 2.5vw, 20px); color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+  .ebeat p b { color: var(--ink); font-weight: 500; }
+  .ebeat p:last-child { margin-bottom: 0; }
+
+  /* Proof-at-a-glance: the falling words vs the rising world */
+  .proof { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 30px; margin: 8px 0; }
+  .proof .ptitle { font-family: var(--serif); font-size: 18px; margin-bottom: 22px; color: var(--ink); }
+  .proof .prow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 540px) { .proof .prow { grid-template-columns: 1fr; } }
+  .spark { padding: 16px; border-radius: 11px; background: rgba(0,0,0,0.18); }
+  .spark .slabel { font-size: 13px; color: var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .spark .sunit { font-size: 11px; color: var(--faint); }
+  .spark svg { display: block; width: 100%; height: 52px; margin: 10px 0 6px; overflow: visible; }
+  .spark .sfoot { font-size: 11px; color: var(--faint); display: flex; justify-content: space-between; }
+  .spark .sfoot .v { font-variant-numeric: tabular-nums; }
+  .spark.down .sfoot .v { color: var(--heat); }
+  .spark.up .sfoot .v { color: var(--cons-deep); }
+  .proof .pcap { font-size: 14px; color: var(--muted); margin-top: 20px; line-height: 1.5; }
+  .proof .pcap b { color: var(--cons-deep); font-weight: 500; }
+
+  blockquote.pull {
+    border-left: 2px solid var(--heat); padding: 6px 0 6px 26px; margin: 8px 0;
+    font-family: var(--serif); font-size: clamp(20px, 3.4vw, 28px); line-height: 1.34;
+    font-style: italic; color: var(--ink);
+  }
+  blockquote.pull cite { display: block; margin-top: 16px; font-size: 14px; color: var(--faint); font-style: normal; font-family: var(--sans); }
+
+  .bigline {
+    font-family: var(--serif); font-size: clamp(24px, 4.4vw, 38px); line-height: 1.25;
+    letter-spacing: -0.5px; color: var(--ink); margin: 10px 0;
+  }
+  .bigline em { font-style: italic; }
+
+  /* The children — emotional close of the exec read */
+  .voices { text-align: center; max-width: 680px; margin: 0 auto; padding: 11vh 28px 9vh; }
+  .voices .vlead { font-size: clamp(16px, 2.4vw, 19px); color: var(--muted); line-height: 1.6; margin-bottom: 44px; }
+  .voices .vnum { font-family: var(--serif); font-size: clamp(44px, 10vw, 80px); font-weight: 600; line-height: 1; letter-spacing: -2px; background: linear-gradient(180deg, var(--ink) 35%, var(--muted) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--ink); }
+  .voices .vcap { font-size: clamp(15px, 2.3vw, 18px); color: var(--muted); margin: 14px auto 48px; max-width: 500px; line-height: 1.5; }
+  .voices .vcap b { color: var(--ink); font-weight: 500; }
+  .voices .vfinal { font-family: var(--serif); font-size: clamp(23px, 4.2vw, 36px); line-height: 1.3; color: var(--ink); letter-spacing: -0.3px; }
+  .voices .vfinal em { font-style: italic; color: var(--heat); }
+
+  /* Divider into the deep dive */
+  .todeep { text-align: center; padding: 8vh 28px 10vh; max-width: 680px; margin: 0 auto; border-top: 1px solid var(--line); }
+  .todeep .tdk { font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--faint); margin-bottom: 16px; }
+  .todeep h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 3.6vw, 30px); margin-bottom: 14px; letter-spacing: -0.3px; }
+  .todeep p { color: var(--muted); font-size: 16px; max-width: 480px; margin: 0 auto 30px; }
+  .todeep .cue { color: var(--faint); font-size: 26px; animation: bob 2s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+  @media (prefers-reduced-motion: reduce) { .todeep .cue { animation: none; } }
+
+  .mrbox { max-width: 680px; margin: 0 auto; padding: 0 28px; }
+  .mrbox .inner { background: linear-gradient(180deg, rgba(139,128,230,0.06), rgba(63,199,158,0.05)); border: 1px solid var(--line); border-radius: 16px; padding: 28px 30px; }
+  .mrbox .mrk { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--corp-deep); margin-bottom: 12px; }
+  .mrbox h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.3; margin: 0 0 12px; letter-spacing: -0.3px; color: var(--ink); }
+  .mrbox p { color: var(--muted); font-size: 15.5px; line-height: 1.6; margin: 0 0 10px; }
+  .mrbox p:last-child { margin-bottom: 0; }
+  .mrbox b { color: var(--ink); font-weight: 500; }
+  .mrbox .mrtag { color: var(--cons-deep); font-style: italic; }
+
+  /* Chapter-preview table of contents */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px auto 36px; text-align: left; }
+  @media (max-width: 560px) { .toc { grid-template-columns: 1fr; } }
+  .tocitem {
+    background: var(--bg2); border: 1px solid var(--line); border-radius: 13px; padding: 22px 22px 24px;
+    cursor: pointer; transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    font-family: var(--sans); text-align: left;
+  }
+  .tocitem:hover { border-color: var(--heat); transform: translateY(-2px); background: #211f19; }
+  .tocitem .tn { font-family: var(--serif); font-size: 21px; color: var(--ink); margin-bottom: 10px; letter-spacing: -0.3px; display: flex; align-items: center; gap: 11px; }
+  .tocitem .tn .num { font-size: 13px; color: var(--heat); margin-right: 0; }
+  .tocitem .tn .cicon { width: 26px; height: 26px; flex: 0 0 auto; }
+  .tocitem .tt { font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+  .tocitem .tt em { font-style: italic; color: var(--ink); }
+  .cicon { display: inline-block; vertical-align: middle; }
+  .cicon line, .cicon path, .cicon circle, .cicon polyline, .cicon rect { vector-effect: non-scaling-stroke; }
+
+  /* ============ STICKY CHAPTER NAV ============ */
+  #chapnav {
+    position: sticky; top: 0; z-index: 150; background: rgba(20,19,15,0.92);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line); padding: 0;
+  }
+  #chapnav .inner { max-width: 920px; margin: 0 auto; display: flex; align-items: stretch; overflow-x: auto; scrollbar-width: none; }
+  #chapnav .inner::-webkit-scrollbar { display: none; }
+  #chapnav button {
+    flex: 1 0 auto; background: none; border: none; color: var(--faint); font-family: var(--sans);
+    text-align: left; padding: 14px 22px; cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent; transition: color 0.25s, border-color 0.25s;
+    display: flex; flex-direction: column; gap: 3px; min-width: 0;
+  }
+  #chapnav button .cn { font-family: var(--serif); font-size: 16px; letter-spacing: -0.2px; color: var(--muted); transition: color 0.25s; display: flex; align-items: center; gap: 8px; }
+  #chapnav button .cn .navicon { width: 17px; height: 17px; flex: 0 0 auto; opacity: 0.75; transition: opacity 0.25s; }
+  #chapnav button .cn .num { font-size: 12px; color: var(--faint); margin-right: 0; }
+  #chapnav button.active .cn .navicon, #chapnav button:hover .cn .navicon { opacity: 1; }
+  #chapnav button .cd { font-size: 11.5px; letter-spacing: 0.2px; color: var(--faint); }
+  #chapnav button:hover .cn { color: var(--ink); }
+  #chapnav button.active .cn { color: var(--ink); }
+  #chapnav button.active { border-bottom-color: var(--heat); }
+  #chapnav button.active .cd { color: var(--muted); }
+  @media (max-width: 600px) {
+    #chapnav button { padding: 12px 16px; }
+    #chapnav button .cn { font-size: 14px; }
+    #chapnav button .cd { display: none; }
+  }
+
+  /* ============ DEEP DIVE ============ */
+  .deep { padding-top: 2vh; }
+  .chapter { max-width: 720px; margin: 0 auto; padding: 9vh 28px; scroll-margin-top: 60px; border-top: 1px solid transparent; }
+  .chapter .chead { margin-bottom: 40px; }
+  .chapter .chicon {
+    width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); margin-bottom: 22px; background: var(--bg2);
+  }
+  .chapter .chicon svg { width: 24px; height: 24px; }
+  .chapter.money .chicon { border-color: rgba(111,224,192,0.3); }
+  .chapter.heat .chicon { border-color: rgba(232,89,60,0.35); }
+  .chapter.mindset .chicon { border-color: rgba(179,175,255,0.3); }
+  .chapter.voices-ch .chicon { border-color: var(--line); }
+  .chapter .clabel { font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 600; margin-bottom: 16px; }
+  .chapter.money .clabel { color: var(--cons-deep); }
+  .chapter.heat .clabel { color: var(--heat); }
+  .chapter.mindset .clabel { color: var(--corp-deep); }
+  .chapter.voices-ch .clabel { color: var(--ink); }
+  .chapter h2 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 5.5vw, 50px);
+    line-height: 1.08; letter-spacing: -0.6px; margin-bottom: 18px;
+  }
+  .chapter h2 em { font-style: italic; }
+  .chapter .cintro { font-size: clamp(17px, 2.5vw, 20px); color: var(--muted); line-height: 1.6; max-width: 620px; }
+
+  .block { margin: 44px 0; }
+  .block h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 3.2vw, 28px); margin-bottom: 14px; letter-spacing: -0.3px; color: var(--ink); }
+  .block p { color: var(--muted); font-size: 16.5px; line-height: 1.6; margin-bottom: 16px; }
+  .block p b { color: var(--ink); font-weight: 500; }
+  .block p:last-child { margin-bottom: 0; }
+  /* Distinct editorial container for standalone analytical blocks */
+  .block.panel { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 30px 32px; }
+  @media (max-width: 600px) { .block.panel { padding: 22px 20px; } }
+
+  /* Side-by-side text + data on desktop */
+  .split-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 38px; align-items: center; margin: 44px 0; }
+  .split-layout > .block { margin: 0; }
+  .split-layout .dspark, .split-layout .bars { margin: 0; max-width: none; }
+  @media (max-width: 768px) { .split-layout { grid-template-columns: 1fr; gap: 22px; } }
+
+  .stat { margin: 30px 0; }
+  .stat .big { font-family: var(--serif); font-size: clamp(40px, 8vw, 64px); line-height: 1; letter-spacing: -1px; margin-bottom: 10px; }
+  .stat.cons .big { color: var(--cons-deep); }
+  .stat.corp .big { color: var(--corp-deep); }
+  .stat.heat .big { color: var(--heat); }
+  .stat .cap { color: var(--muted); font-size: 16px; max-width: 580px; line-height: 1.55; }
+  .stat .src { color: var(--faint); font-size: 12.5px; margin-top: 8px; }
+
+  /* mini cards grid */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 30px 0; }
+  @media (max-width: 540px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 13px; padding: 22px; }
+  .card .ct { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--faint); margin-bottom: 10px; }
+  .card .cb { font-family: var(--serif); font-size: clamp(24px, 4vw, 32px); line-height: 1; margin-bottom: 10px; color: var(--ink); }
+  .card p { font-size: 14.5px; color: var(--muted); line-height: 1.5; margin: 0; }
+
+  /* big rising spark in deep dive */
+  .dspark { background: var(--bg2); border: 1px solid var(--line); border-radius: 13px; padding: 22px; margin: 30px 0; max-width: 600px; }
+  .dspark .dl { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .dspark .dlabel { font-size: 14px; color: var(--ink); }
+  .dspark .dunit { font-size: 12px; color: var(--faint); }
+  .dspark svg { display: block; width: 100%; height: 70px; margin: 12px 0 8px; overflow: visible; }
+  .dspark .df { display: flex; justify-content: space-between; font-size: 12px; }
+  .dspark .df .a { color: var(--faint); }
+  .dspark .df .b { font-variant-numeric: tabular-nums; }
+  .dspark.up .df .b { color: var(--cons-deep); }
+  .dspark.heat .df .b { color: var(--heat); }
+
+  /* country bars */
+  .bars { margin: 28px 0; max-width: 600px; background: #100f0c; border: 1px solid var(--line); border-radius: 13px; padding: 24px; }
+  .brow { margin-bottom: 16px; }
+  .brow:last-child { margin-bottom: 0; }
+  .brow .bl { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+  .brow .bl .bn { color: var(--ink); }
+  .brow .bl .bv { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .brow .bt { height: 7px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+  .brow .bf { height: 100%; width: 0; background: linear-gradient(90deg, var(--cons), var(--cons-deep)); border-radius: 4px; box-shadow: 0 0 8px rgba(111,224,192,0.2); transition: width 1.1s cubic-bezier(0.16,1,0.3,1); }
+  .brow.dim .bf { background: var(--faint); }
+
+  /* idea rows */
+  /* Born → became matrix: one row per idea, paired at every width */
+  .matrix { margin: 30px 0; }
+  .matrix .mhead, .matrix .mrow {
+    display: grid; grid-template-columns: 100px 1fr 1fr; gap: 20px; align-items: baseline;
+  }
+  .matrix .mrow { padding: 16px 0; border-top: 1px solid var(--line); }
+  .matrix .mrow:last-child { border-bottom: 1px solid var(--line); }
+  .matrix .mhead { padding-bottom: 4px; }
+  .matrix .ms { font-size: 14px; color: var(--ink); font-weight: 500; }
+  .matrix .mb { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .matrix .mb.born { color: var(--faint); }
+  .matrix .mb.became { color: var(--heat); }
+  .matrix .mc { font-size: 14.5px; line-height: 1.5; }
+  .matrix .mc.born { color: var(--faint); }
+  .matrix .mc.became { color: var(--muted); position: relative; }
+  .matrix .mc b { color: var(--ink); font-weight: 500; }
+  .matrix .mc.became b { color: var(--ink); }
+  .matrix .mc .d { color: var(--corp-deep); font-variant-numeric: tabular-nums; }
+  /* desktop arrow between born and became */
+  .matrix .mc.became::before {
+    content: "→"; position: absolute; left: -14px; color: var(--faint); font-size: 13px;
+  }
+  @media (max-width: 600px) {
+    .matrix .mhead { display: none; }
+    .matrix .mrow { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
+    .matrix .ms { font-size: 15px; margin-bottom: 2px; }
+    .matrix .mc { padding-left: 64px; position: relative; }
+    .matrix .mc::before {
+      position: absolute; left: 0; top: 0; font-size: 10px; letter-spacing: 1px;
+      text-transform: uppercase; line-height: 1.6;
+    }
+    .matrix .mc.born::before { content: "2019"; color: var(--faint); }
+    .matrix .mc.became::before { content: "2026"; color: var(--heat); left: 0; }
+  }
+
+  blockquote.dq { border-left: 2px solid; padding: 4px 0 4px 22px; margin: 30px 0; font-family: var(--serif); font-size: clamp(18px, 2.8vw, 24px); line-height: 1.4; font-style: italic; color: var(--ink); }
+  blockquote.dq.cons { border-color: var(--cons-deep); }
+  blockquote.dq.heat { border-color: var(--heat); }
+  blockquote.dq cite { display: block; margin-top: 13px; font-size: 13.5px; color: var(--faint); font-style: normal; font-family: var(--sans); }
+
+  .heatpulse { max-width: 640px; margin: 40px auto; padding: 0 28px; display: flex; gap: 16px; align-items: flex-start; }
+  .heatpulse .bar { width: 3px; align-self: stretch; background: var(--heat); border-radius: 2px; flex: 0 0 auto; }
+  .heatpulse .ht { font-size: 16px; color: var(--muted); line-height: 1.55; }
+  .heatpulse .ht b { color: var(--ink); font-weight: 500; }
+  .heatpulse .ht .s { display: block; margin-top: 8px; font-size: 12px; color: var(--faint); }
+
+  footer { max-width: 720px; margin: 0 auto; padding: 8vh 28px 12vh; border-top: 1px solid var(--line); text-align: center; }
+  footer .fline { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  footer .top { display: inline-block; margin-bottom: 28px; color: var(--heat); font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 100px; padding: 9px 20px; transition: border-color 0.25s; cursor: pointer; }
+  footer .top:hover { border-color: var(--heat); }
+  footer .sources { font-size: 12.5px; color: var(--faint); line-height: 1.8; max-width: 640px; margin: 0 auto; }
+  footer .sources em { font-style: italic; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+  /* Playbook — old way / new way shifts */
+  .shift { display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: 640px; margin: 28px 0; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+  .shift .shead { padding: 12px 18px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
+  .shift .shead.old { color: var(--faint); background: rgba(255,255,255,0.02); }
+  .shift .shead.new { color: var(--cons-deep); background: rgba(63,199,158,0.05); }
+  .shift .scell { padding: 14px 18px; font-size: 14.5px; line-height: 1.5; border-top: 1px solid var(--line); }
+  .shift .scell.old { color: var(--faint); background: rgba(255,255,255,0.015); }
+  .shift .scell.old s { text-decoration-color: var(--heat); text-decoration-thickness: 1px; }
+  .shift .scell.new { color: var(--muted); background: rgba(63,199,158,0.03); }
+  .shift .scell.new b { color: var(--ink); font-weight: 500; }
+  @media (max-width: 560px) { .shift { grid-template-columns: 1fr; } .shift .shead.old, .shift .scell.old { display: none; } }
+
+  .takeaway { background: var(--bg2); border: 1px solid var(--line); border-left: 3px solid var(--cons-deep); border-radius: 12px; padding: 22px 24px; margin: 30px 0; }
+  .takeaway .tk { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cons-deep); margin-bottom: 10px; }
+  .takeaway p { font-size: clamp(17px, 2.6vw, 21px); font-family: var(--serif); line-height: 1.4; color: var(--ink); margin: 0; }
+  .takeaway p em { font-style: italic; color: var(--cons-deep); }
+
+  /* Grouped worked example — two families */
+  .casegroup { margin: 22px 0; }
+  .grouphead { font-family: var(--serif); font-size: clamp(15px, 2.2vw, 17px); color: var(--muted); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .gtag { display: inline-block; font-family: var(--sans, system-ui); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; margin-right: 10px; vertical-align: middle; }
+  .gtag.good { color: var(--cons-deep); background: rgba(63,199,158,0.1); border: 1px solid rgba(63,199,158,0.3); }
+  .gtag.bad { color: var(--heat); background: rgba(232,89,60,0.1); border: 1px solid rgba(232,89,60,0.3); }
+  .cases { display: grid; gap: 12px; }
+  .case { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--bg2); }
+  .casegroup.right .case { border-left: 3px solid rgba(63,199,158,0.45); background: linear-gradient(135deg, var(--bg2) 0%, rgba(63,199,158,0.03) 100%); }
+  .casegroup.wrong .case { border-left: 3px solid rgba(232,89,60,0.45); background: linear-gradient(135deg, var(--bg2) 0%, rgba(232,89,60,0.025) 100%); }
+  .case .cbrand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-family: var(--serif); font-size: clamp(16px, 2.4vw, 19px); color: var(--ink); margin-bottom: 11px; padding-bottom: 9px; border-bottom: 1px solid rgba(244,241,232,0.06); letter-spacing: -0.2px; }
+  .case .cbrand .csit { font-size: 0.78em; color: var(--faint); font-style: italic; letter-spacing: 0; }
+  .case .cstatus { margin-left: auto; font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; padding: 3px 9px; border-radius: 20px; align-self: center; }
+  .casegroup.right .cstatus { color: var(--cons-deep); background: rgba(63,199,158,0.1); border: 1px solid rgba(63,199,158,0.3); }
+  .casegroup.wrong .cstatus { color: var(--heat); background: rgba(232,89,60,0.1); border: 1px solid rgba(232,89,60,0.3); }
+  .case p { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0; }
+  .case p b { color: var(--ink); font-weight: 500; }
+  .case .lesson { display: block; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--cons-deep); font-size: 13px; }
+  .casegroup.wrong .case .lesson { color: var(--heat); }
+  .case .lesson::before { content: "→ "; opacity: 0.7; }
+
+  .closer { font-family: var(--serif); font-size: clamp(18px, 2.8vw, 22px); line-height: 1.55; color: var(--ink); margin: 8px 0 24px; }
+
+  .signoff { font-family: var(--serif); font-size: clamp(17px, 2.6vw, 20px); line-height: 1.6; color: var(--muted); margin: 30px 0 8px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .signoff em { font-style: italic; color: var(--cons-deep); }
+
+  /* Price-transmission chain */
+  .chain { margin: 28px 0; max-width: 620px; }
+  .clink2 { display: grid; grid-template-columns: 26px 1fr; gap: 16px; }
+  .clink2 .rail { display: flex; flex-direction: column; align-items: center; }
+  .clink2 .rdot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--heat); flex: 0 0 auto; margin-top: 5px; }
+  .clink2 .rline { width: 2px; flex: 1; background: linear-gradient(var(--heat), rgba(232,89,60,0.2)); margin: 4px 0; min-height: 18px; }
+  .clink2 .cstep { font-size: 15px; color: var(--ink); font-weight: 500; }
+  .clink2 .cdesc { font-size: 14px; color: var(--muted); line-height: 1.5; margin: 3px 0 18px; }
+  .clink2 .cdesc b { color: var(--heat); font-weight: 500; }
+
+  /* Commodity fluctuation panel */
+  .commod { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin: 30px 0; }
+  .commod .chd { font-size: 14px; color: var(--muted); margin-bottom: 18px; line-height: 1.5; }
+  .commod .cgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 600px) { .commod .cgrid { grid-template-columns: 1fr; } }
+  .commod .cu { padding: 14px; border-radius: 10px; background: rgba(232,89,60,0.06); }
+  .commod .cu .cn { font-size: 13px; color: var(--ink); font-weight: 500; }
+  .commod .cu .cw { font-size: 11px; color: var(--faint); margin-bottom: 6px; }
+  .commod .cu svg { display: block; width: 100%; height: 48px; margin: 6px 0; overflow: visible; }
+  .commod .cu .cp { font-size: 12px; color: var(--heat); font-variant-numeric: tabular-nums; font-weight: 500; }
+  .commod .cu .ce { font-size: 11px; color: var(--faint); }
+  .commod .cfoot { font-size: 13px; color: var(--muted); margin-top: 16px; line-height: 1.5; }
+
+  /* Animated sparklines: pure-CSS, auto-draw on load (no JS needed) */
+  .sparkline {
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: spdraw 1.6s cubic-bezier(0.33,1,0.68,1) 0.4s forwards;
+  }
+  @keyframes spdraw { to { stroke-dashoffset: 0; } }
+  .sparkdot { opacity: 0; transform: scale(0); transform-box: fill-box; transform-origin: center; animation: spdot 0.5s cubic-bezier(0.34,1.56,0.64,1) 1.7s forwards; }
+  @keyframes spdot { to { opacity: 1; transform: scale(1); } }
+  /* stagger the four proof-panel lines */
+  .prow .spark:nth-child(1) .sparkline { animation-delay: 0.4s; }
+  .prow .spark:nth-child(2) .sparkline { animation-delay: 0.58s; }
+  .prow .spark:nth-child(1) .sparkdot { animation-delay: 1.7s; }
+  .prow .spark:nth-child(2) .sparkdot { animation-delay: 1.88s; }
+  @media (prefers-reduced-motion: reduce) {
+    .sparkline { stroke-dashoffset: 0; animation: none; }
+    .sparkdot { opacity: 1; transform: none; animation: none; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- ============ THE 2-MINUTE EXECUTIVE READ ============ -->
+<main class="exec">
+  <h1 class="sr-only">The Silence of Sustainability</h1>
+
+  <section class="hero">
+    <div class="kicker">The Boardroom Sensemaker</div>
+    <h1>The silence of <em>sustainability</em></h1>
+    <div class="sub">The Chief Sustainability Officer is quietly disappearing. The spending, the stakes, and the heat are all rising. The story of the last decade isn't abandonment — it's a problem going wordless.</div>
+    <div class="meta">
+      <span class="tag">2-minute read</span>
+      <span class="tag">+ deep dive below</span>
+      <span>June 2026</span>
+    </div>
+  </section>
+
+  <section class="ebeat">
+    <div class="en">The hook</div>
+    <h2>The job title is being deleted</h2>
+    <p>At Unilever, Apple, HSBC and others, the Chief Sustainability Officer role is being folded into finance, or cut. Glossy sustainability reports are getting thinner. The word "ESG" has become radioactive in earnings calls and proxy filings.</p>
+    <p>The obvious reading is retreat — that business has quietly given up. The obvious reading is <b>wrong</b>. The CSO is disappearing because the work is <em>escaping the sustainability department</em> — re-homed into finance, legal, procurement, risk and operations, where it's harder to cut and no longer optional.</p>
+  </section>
+
+  <section class="ebeat">
+    <div class="en">The thesis</div>
+    <h2>Sustainability isn't being abandoned. It's being <em class="heat">de-narrated</em>.</h2>
+    <p>The talk is going quiet while the spending and the stakes both climb. In 2016, sustainability was a story a company told about its values — discretionary, downstream of PR, first to be cut. In 2026, it's a risk priced into the balance sheet. And risk functions don't drop things the way communications departments do.</p>
+    <p>Put more precisely: sustainability isn't just being de-narrated, it's being <b>re-institutionalized</b> — moved from story to system, from campaign to compliance, from values language to operating infrastructure. Not abandoned. Not even merely quiet. Relocated to where the words matter less and the numbers matter more.</p>
+    <p class="bigline">The era of <em style="color:var(--corp-deep)">talking about</em> sustainability is ending.<br>The era of <em style="color:var(--cons-deep)">spending on</em> it is not.</p>
+  </section>
+
+  <section class="ebeat">
+    <div class="en">The proof, in three lines</div>
+    <h2>Everything material rises. Only the words fall.</h2>
+    <p>Across the decade, every substantive measure climbs — investment, clean-power installs, temperature. The only things moving down are the vocabulary and the visibility of the people who used it.</p>
+    <div class="proof reveal">
+      <div class="ptitle">Two lines fall —</div>
+      <div class="prow">
+        <div class="spark down">
+          <div class="slabel">"ESG" in report titles <span class="sunit">S&amp;P 100</span></div>
+          <svg viewBox="0 0 240 56" preserveAspectRatio="none" aria-label="ESG in report titles falling from 40 percent in 2023 to 6 percent in 2025.">
+            <polyline class="sparkline" pathLength="1" points="4,18 62,6.4 120,3.5 178,25 236,52" fill="none" stroke="var(--heat)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="sparkdot" cx="236" cy="52" r="3" fill="var(--heat)"/>
+          </svg>
+          <div class="sfoot"><span>peaked 2023</span><span class="v">40 → 6%</span></div>
+        </div>
+        <div class="spark down">
+          <div class="slabel">"ESG" on earnings calls <span class="sunit">S&amp;P 500</span></div>
+          <svg viewBox="0 0 240 56" preserveAspectRatio="none" aria-label="ESG on earnings calls peaking at 156 firms in 2021 then falling to the lowest since 2020.">
+            <polyline class="sparkline" pathLength="1" points="4,52 62,4 120,22 178,37 236,47" fill="none" stroke="var(--heat)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="sparkdot" cx="236" cy="47" r="3" fill="var(--heat)"/>
+          </svg>
+          <div class="sfoot"><span>peaked Q4'21</span><span class="v">156 → low</span></div>
+        </div>
+      </div>
+      <div class="ptitle" style="margin-top:24px;">— while the world builds —</div>
+      <div class="prow">
+        <div class="spark up">
+          <div class="slabel">Energy-transition investment <span class="sunit">$tn/yr</span></div>
+          <svg viewBox="0 0 240 56" preserveAspectRatio="none" aria-label="Clean energy investment rising from 0.3 trillion in 2015 to 2.3 trillion in 2025.">
+            <polyline class="sparkline" pathLength="1" points="4,52 50,49 96,44 142,33 188,15 236,4" fill="none" stroke="var(--cons-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="sparkdot" cx="236" cy="4" r="3" fill="var(--cons-deep)"/>
+          </svg>
+          <div class="sfoot"><span>2015 → 2025</span><span class="v">$0.3 → $2.3tn</span></div>
+        </div>
+        <div class="spark up" style="background:rgba(232,89,60,0.07);">
+          <div class="slabel">Global temperature <span class="sunit">°C vs 1850s</span></div>
+          <svg viewBox="0 0 240 56" preserveAspectRatio="none" aria-label="Global temperature rising from about 1.0C to 1.55C, crossing 1.5C.">
+            <line x1="4" y1="14" x2="236" y2="14" stroke="var(--heat)" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.5"/>
+            <polyline class="sparkline" pathLength="1" points="4,52 50,45 96,41 142,40 188,10 236,16" fill="none" stroke="var(--heat)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="sparkdot" cx="188" cy="10" r="3" fill="var(--heat)"/>
+          </svg>
+          <div class="sfoot"><span>crossed 1.5°C</span><span class="v" style="color:var(--heat)">1.0 → 1.55</span></div>
+        </div>
+      </div>
+      <div class="pcap">Over the same years the words fell, S&amp;P 500 firms disclosing climate as a risk rose <b>67% → 84%</b>, and 87% kept their climate targets. The label fell; the work didn't.</div>
+    </div>
+  </section>
+
+  <section class="ebeat">
+    <div class="en">Why it matters</div>
+    <h2>Silence isn't neutral. It has a <em class="heat">price</em>.</h2>
+    <p>There's a comfortable reading: the work continues, so who cares what we call it? But the quiet does something. The Pulitzer-winning New Yorker writer Elizabeth Kolbert has spent two decades arguing that climate change <b>resists narration</b> — its scale defeats the stories we build around it. The danger of this moment isn't a decision to give up. It's a quiet slide into wordlessness — and what goes wordless becomes invisible, and what's invisible gets cut without an argument.</p>
+    <blockquote class="pull reveal">
+      Keeping quiet about climate leads people to think they're alone in their fears.
+      <cite>— Bill McKibben, on "climate hushing," 2026</cite>
+    </blockquote>
+    <p>It's already happening beyond the boardroom: online climate coverage fell <b>32%</b> in a year, TV coverage <b>35%</b> — while public concern held steady. The book <b>Abundance</b> names the gap precisely: we say we want to save the planet, then quietly decline to build, or even discuss, what saving it requires.</p>
+  </section>
+
+  <section class="voices">
+    <p class="vlead reveal">And while the adults debate which words are safe to use, there's a generation that hasn't gone quiet — the one that inherits the number on the renewal letter, and the heat outside the window.</p>
+    <div class="vnum reveal">75%</div>
+    <p class="vcap reveal">of young people worldwide say the future is frightening. <b>83%</b> say adults have failed to take care of the planet.</p>
+    <div class="vnum reveal">58%</div>
+    <p class="vcap reveal">of those who tried to talk to others about climate felt <b>ignored or dismissed</b>. Over 70% wished the adults around them would simply be more willing to discuss it.</p>
+    <p class="vfinal reveal">The grown-ups are learning to <em>say less</em>.<br>The children are still asking us to listen.</p>
+  </section>
+
+  <div class="mrbox reveal">
+    <div class="inner">
+      <div class="mrk">The twist worth knowing</div>
+      <h3>The newest reader of your sustainability claims isn't a person. It's a machine.</h3>
+      <p>Buyers, investors and procurement teams increasingly ask an AI to judge a company's green credentials — and research shows the best models now match trained human analysts at it. They reward <b>specific, third-party-verified claims</b> and discount vague ones, with a measurable bias: more verifiable disclosure scores higher, and silence reads as <b>absence</b>.</p>
+      <p>Which inverts the whole decade. Sustainability was punished for being all talk; now, in front of a reader that only weighs what it can find, saying nothing costs you. <span class="mrtag">The fix isn't to go loud again — it's to get certified, and get discoverable.</span> The full playbook is in Chapter 5.</p>
+    </div>
+  </div>
+
+  <section class="todeep">
+    <div class="tdk">That's the argument</div>
+    <h3>The evidence is a decade deep</h3>
+    <p>Everything above is the verdict. Below is the case, in five chapters — ending with what to actually do about it. Jump to whichever you want — or stop here.</p>
+    <div class="toc reveal">
+      <button class="tocitem" data-target="money">
+        <div class="tn"><svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="var(--cons-deep)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="20" x2="5" y2="14"/><line x1="12" y1="20" x2="12" y2="9"/><line x1="19" y1="20" x2="19" y2="4"/><polyline points="3 11 9 6 13 9 21 3" stroke="var(--heat)"/></svg> <span class="num">01</span> The Money</div>
+        <div class="tt">Where the spending actually went — record clean-energy investment, the AI energy shock, China installing 100 solar panels a second, and the companies being built around carbon removal.</div>
+      </button>
+      <button class="tocitem" data-target="heat">
+        <div class="tn"><svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="var(--heat)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7" y2="7"/><line x1="17" y1="17" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="7" y2="17"/><line x1="17" y1="7" x2="19.1" y2="4.9"/></svg> <span class="num">02</span> The Heat</div>
+        <div class="tt">Why the risk won't go quiet — the insurance bill, how a heatwave transmits to cocoa, coffee and olive-oil prices, and the temperature line crossing 1.5°C.</div>
+      </button>
+      <button class="tocitem" data-target="mindset">
+        <div class="tn"><svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="var(--corp-deep)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 8 16 8"/></svg> <span class="num">03</span> The Mindset</div>
+        <div class="tt">How consumer ideas mutated — fast fashion, resale, EVs and underconsumption, each born as virtue and recast as value.</div>
+      </button>
+      <button class="tocitem" data-target="voices-ch">
+        <div class="tn"><svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v4c0 2-1.5 3.5-3.5 4"/><path d="M15 7h4v4c0 2-1.5 3.5-3.5 4"/></svg> <span class="num">04</span> The Voices</div>
+        <div class="tt">What the writers are saying — Kolbert, Klein &amp; Thompson's <em>Abundance</em>, McKibben, an economist's verdict, and the novelists and artists refusing the silence.</div>
+      </button>
+      <button class="tocitem" data-target="playbook">
+        <div class="tn"><svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="var(--cons-deep)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/><path d="M9 13l2 2 4-4"/></svg> <span class="num">05</span> The Playbook</div>
+        <div class="tt">So what do you actually do? If you're in marketing, the brief just changed — from narrating virtue to evidencing value. Seven cases sorted into two camps — including the AI industry itself — and the twist: what happens when the reader assessing you is a machine.</div>
+      </button>
+    </div>
+    <div class="cue">↓</div>
+  </section>
+</main>
+
+<!-- ============ STICKY CHAPTER NAV ============ -->
+<nav id="chapnav" aria-label="Deep-dive chapters">
+  <div class="inner">
+    <button data-target="money"><span class="cn"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="20" x2="5" y2="14"/><line x1="12" y1="20" x2="12" y2="9"/><line x1="19" y1="20" x2="19" y2="4"/><polyline points="3 11 9 6 13 9 21 3"/></svg><span class="num">01</span>The Money</span><span class="cd">Where the spending went</span></button>
+    <button data-target="heat"><span class="cn"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.6" y1="5.6" x2="7.2" y2="7.2"/><line x1="16.8" y1="16.8" x2="18.4" y2="18.4"/><line x1="5.6" y1="18.4" x2="7.2" y2="16.8"/><line x1="16.8" y1="7.2" x2="18.4" y2="5.6"/></svg><span class="num">02</span>The Heat</span><span class="cd">Why the risk won't go quiet</span></button>
+    <button data-target="mindset"><span class="cn"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 8 16 8"/></svg><span class="num">03</span>The Mindset</span><span class="cd">How consumer ideas mutated</span></button>
+    <button data-target="voices-ch"><span class="cn"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v4c0 2-1.5 3.5-3.5 4"/><path d="M15 7h4v4c0 2-1.5 3.5-3.5 4"/></svg><span class="num">04</span>The Voices</span><span class="cd">What the writers are saying</span></button>
+    <button data-target="playbook"><span class="cn"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/><path d="M9 13l2 2 4-4"/></svg><span class="num">05</span>The Playbook</span><span class="cd">So what do you do?</span></button>
+  </div>
+</nav>
+
+<!-- ============ DEEP DIVE ============ -->
+<div class="deep">
+
+  <!-- CH 1: THE MONEY -->
+  <section class="chapter money" id="money">
+    <div class="chead reveal">
+      <div class="chicon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cons-deep)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="20" x2="5" y2="14"/><line x1="12" y1="20" x2="12" y2="9"/><line x1="19" y1="20" x2="19" y2="4"/><polyline points="3 11 9 6 13 9 21 3" stroke="var(--heat)"/></svg></div>
+      <div class="clabel">Chapter 01 · The Money — where the spending went</div>
+      <h2>"Going away" doesn't fit the <em>money</em></h2>
+      <p class="cintro">While the corporate language retreated, the physical buildout did the opposite — at a scale that's hard to picture until you slow the numbers down. The simple "sustainability is over" story collapses on contact with what's being installed.</p>
+    </div>
+
+    <blockquote class="dq cons reveal">
+      The underlying technological and economic forces point in one and only one direction. While the political pendulum swings back and forth, we are racing in the right direction — at increasing speed.
+      <cite>— Gernot Wagner, climate economist, Columbia Business School, Jan 2026</cite>
+    </blockquote>
+
+    <div class="split-layout reveal">
+      <div class="block">
+        <h3>Investment hit a record — again</h3>
+        <p>Cooling venture funding is the speculative layer. The deployment layer — the part that actually decarbonizes anything — is at all-time highs. Global energy-transition investment reached a record <b>$2.3 trillion in 2025</b>, and clean-energy supply outpaced fossil-fuel supply for the second year running.</p>
+      </div>
+      <div class="dspark up">
+        <div class="dl"><span class="dlabel">Energy-transition investment</span><span class="dunit">$ trillion / year</span></div>
+        <svg viewBox="0 0 240 64" preserveAspectRatio="none" aria-label="Investment rising from 0.3 trillion in 2015 to 2.3 trillion in 2025.">
+          <polyline class="sparkline" pathLength="1" points="4,60 27,58.6 50,55.8 74,54.4 97,51.6 120,46 143,40.4 166,32 190,18.8 213,9.6 236,4" fill="none" stroke="var(--cons-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="sparkdot" cx="236" cy="4" r="3" fill="var(--cons-deep)"/>
+        </svg>
+        <div class="df"><span class="a">2015 → 2025</span><span class="b">$0.3tn → $2.3tn record</span></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3>The AI wild card</h3>
+      <p>The biggest new force on the grid isn't policy — it's compute. AI demand has structurally outpaced energy infrastructure, straining grids and reviving gas, while becoming the largest new buyer of clean power on Earth.</p>
+      <div class="cards">
+        <div class="card"><div class="ct">By 2026</div><div class="cb">~1,050 TWh</div><p>Projected data-center electricity demand. If they were a country: the world's fifth-largest power consumer, between Japan and Russia.</p></div>
+        <div class="card"><div class="ct">Per task</div><div class="cb">1,000×</div><p>A single AI task can draw up to a thousand times more power than a web search. Intensity, not just volume, destabilizes grids.</p></div>
+      </div>
+      <div class="dspark up">
+        <div class="dl"><span class="dlabel">Data-center electricity demand</span><span class="dunit">TWh / year</span></div>
+        <svg viewBox="0 0 240 64" preserveAspectRatio="none" aria-label="Data-center demand rising from 200 to over 1000 TWh.">
+          <polyline class="sparkline" pathLength="1" points="4,60 27,59.3 50,58 74,56 97,54.1 120,51.4 143,46.8 166,42.9 190,33.6 213,20.5 236,4" fill="none" stroke="var(--cons-deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="sparkdot" cx="236" cy="4" r="3" fill="var(--cons-deep)"/>
+        </svg>
+        <div class="df"><span class="a">2015 → 2026</span><span class="b">~200 → ~1,050 TWh</span></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3>China slowed the number down</h3>
+      <p>At its May 2025 peak, China was installing roughly <b>100 solar panels every second</b>. It became the first nation past 1 terawatt of solar; its non-fossil generation passed coal, and its emissions fell for the first time. The climate dividend, in Beijing's own framing, is almost a side effect of an industrial strategy.</p>
+      <div class="bars">
+        <div class="brow reveal" data-pct="100"><div class="bl"><span class="bn">China</span><span class="bv">256 GW</span></div><div class="bt"><div class="bf"></div></div></div>
+        <div class="brow dim reveal" data-pct="48"><div class="bl"><span class="bn">Rest of world (combined)</span><span class="bv">124 GW</span></div><div class="bt"><div class="bf"></div></div></div>
+        <div class="brow reveal" data-pct="9"><div class="bl"><span class="bn">India</span><span class="bv">24 GW</span></div><div class="bt"><div class="bf"></div></div></div>
+        <div class="brow reveal" data-pct="8"><div class="bl"><span class="bn">United States</span><span class="bv">21 GW</span></div><div class="bt"><div class="bf"></div></div></div>
+      </div>
+      <p style="font-size:13px;color:var(--faint);">Solar additions, first half of 2025. China installed more than twice the rest of the world combined — 67% of global additions. Source: Ember / Electrek.</p>
+    </div>
+
+    <div class="block reveal">
+      <h3>And a whole tier of companies built around it — worldwide</h3>
+      <p>The clearest sign the work didn't stop: businesses are being founded with sustainability as the entire point — not a CSR line item — on every continent. The flagship is <b>Frontier</b>, the advance-market commitment that guarantees future demand for permanent carbon removal so the industry has the confidence to build.</p>
+      <div class="cards">
+        <div class="card"><div class="ct">Frontier · carbon removal</div><div class="cb">$1.8bn</div><p>Committed by Stripe, Google, Shopify, Salesforce, H&amp;M and Anthropic — plus 350+ new corporate buyers purchasing ~4 million tons.</p></div>
+        <div class="card"><div class="ct">UK · Tech Nation climate</div><div class="cb">£1.7bn</div><p>Raised collectively by its 165+ alumni — 50% more than the industry average, and now mostly hardware and deep tech, not apps.</p></div>
+        <div class="card"><div class="ct">Africa · climate-tech</div><div class="cb">$300m</div><p>An incremental 2025 funding surge — Kenya, Nigeria, South Africa — into solar and climate-smart agriculture, where demand is structural, not cyclical.</p></div>
+        <div class="card"><div class="ct">The discipline</div><div class="cb">52%</div><p>Of VC-backed climate-tech firms cut their burn rate year-on-year — resilience over growth-at-all-costs. The froth left; the operators stayed.</p></div>
+      </div>
+      <p>The pipeline runs from megacap to seed. Y Combinator — the accelerator behind Airbnb and Stripe — has funded <b>well over 100 climate-tech startups now worth $10bn+</b>, and keeps a standing "Request for Startups" for the sector: recent cohorts back founders turning CO₂ into battery-grade graphite, building underwater data centers, and simulating the planet's weather. In London, Octopus Energy (~$2bn raised) became one of the UK's largest suppliers on heat pumps and smart tariffs; across Africa, M-KOPA and Sun King now sell solar systems on <b>reliability and predictable cost</b>, not emissions — the same virtue-to-value shift, in the Global South.</p>
+      <p>It isn't a uniform boom — venture froth cooled everywhere, alt-protein raises stalled, US federal support eroded through 2025, and growth-stage capital is scarce in emerging markets. But the shape mirrors the whole piece: the speculative layer cooled while the serious builders professionalized — fewer companies, harder problems, tighter economics. Sustainability didn't leave the economy. It got a balance sheet.</p>
+    </div>
+
+    <div class="block reveal">
+      <p>Analysts now describe a world splitting into two futures — <b>petrostate versus electrostate</b> — with capital, quietly, picking a side. "Drill baby drill" is a slogan; oil demand is a number, and it's going the other way.</p>
+    </div>
+  </section>
+
+  <!-- CH 2: THE HEAT -->
+  <section class="chapter heat" id="heat">
+    <div class="chead reveal">
+      <div class="chicon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--heat)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7" y2="7"/><line x1="17" y1="17" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="7" y2="17"/><line x1="17" y1="7" x2="19.1" y2="4.9"/></svg></div>
+      <div class="clabel">Chapter 02 · The Heat — why the risk won't go quiet</div>
+      <h2>The reason it can't quietly <em>go away</em></h2>
+      <p class="cintro">Climate stopped being a 2050 abstraction and became a line on the P&amp;L. The clearest place to see it: a single heatwave in one growing region, transmitting in months to the price of cocoa, coffee and olive oil on the shelf — and into the inflation figures.</p>
+    </div>
+
+    <div class="heatpulse reveal">
+      <div class="bar"></div>
+      <div class="ht">As this published, Europe was under its second heat dome in two months. <b>At least 18 people died in France</b>, including two children. The UK's all-time June record fell.
+      <span class="s">CNN, Time, Met Office — June 2026</span></div>
+    </div>
+
+    <div class="block reveal">
+      <h3>From a heatwave to your shopping basket</h3>
+      <p>This is where climate stops being an ESG line and becomes cost of goods sold. A single weather event in one growing region transmits, in months, to a global commodity price — and then to a shelf price. The chain is short and brutal:</p>
+      <div class="chain">
+        <div class="clink2"><div class="rail"><div class="rdot"></div><div class="rline"></div></div>
+          <div><div class="cstep">1 · The weather event</div><div class="cdesc">February 2024: <b>unprecedented 50°C heat</b> across Ghana and the Ivory Coast — which grow 60% of the world's cocoa — after a prolonged 2023 drought. The humid heat was made ~4°C worse by climate change.</div></div></div>
+        <div class="clink2"><div class="rail"><div class="rdot"></div><div class="rline"></div></div>
+          <div><div class="cstep">2 · The harvest fails</div><div class="cdesc">Yields collapse; disease spreads in the heat. In Vietnam, the same year's drought cut robusta-coffee output by <b>~20%</b>. Supply tightens against rising global demand.</div></div></div>
+        <div class="clink2"><div class="rail"><div class="rdot"></div><div class="rline"></div></div>
+          <div><div class="cstep">3 · The market reprices — violently</div><div class="cdesc">Cocoa futures, historically $2,000–4,000 a tonne, hit <b>$12,500 by April 2024</b> — a ~300% spike. Not a drift; a vertical move.</div></div></div>
+        <div class="clink2"><div class="rail"><div class="rdot"></div></div>
+          <div><div class="cstep">4 · It reaches the shelf — and the inflation figures</div><div class="cdesc">Climate added <b>£360 to the average UK household food bill</b> across 2022–23 alone. Grocery prices became an election issue on three continents.</div></div></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3>The same shock, across the basket</h3>
+      <div class="commod">
+        <div class="chd">Each line is a different commodity hit by a different climate event — and each shows the same shape: a vertical spike, then a partial easing as supply slowly recovers. The volatility is the point. None return to where they began.</div>
+        <div class="cgrid">
+          <div class="cu">
+            <div class="cn">Cocoa</div><div class="cw">Ghana / Ivory Coast heat</div>
+            <svg viewBox="0 0 240 56" preserveAspectRatio="none" aria-label="Cocoa price spiking 300 percent in 2024 then partly easing.">
+              <polyline class="sparkline" pathLength="1" points="4,52.0 33,51.0 62,44.4 91,26.7 120,4.0 149,11.6 178,21.7 207,29.3 236,31.8" fill="none" stroke="var(--heat)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="sparkdot" cx="120" cy="4" r="3" fill="var(--heat)"/>
+            </svg>
+            <div class="cp">+300%</div><div class="ce">peak Apr 2024</div>
+          </div>
+          <div class="cu">
+            <div class="cn">Coffee (arabica)</div><div class="cw">Brazil drought</div>
+            <svg viewBox="0 0 240 56" preserveAspectRatio="none" aria-label="Coffee price spiking then easing slightly, staying elevated.">
+              <polyline class="sparkline" pathLength="1" points="4,52.0 33,49.1 62,37.6 91,13.6 120,4.0 149,8.8 178,6.9 207,11.7 236,18.4" fill="none" stroke="var(--heat)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="sparkdot" cx="120" cy="4" r="3" fill="var(--heat)"/>
+            </svg>
+            <div class="cp">+55%</div><div class="ce">still ~35% up yoy</div>
+          </div>
+          <div class="cu">
+            <div class="cn">Olive oil</div><div class="cw">Mediterranean drought</div>
+            <svg viewBox="0 0 240 56" preserveAspectRatio="none" aria-label="Olive oil price spiking 50 percent to a record then easing.">
+              <polyline class="sparkline" pathLength="1" points="4,52.0 33,48.2 62,32.9 91,13.8 120,4.0 149,10.0 178,21.4 207,29.1 236,32.9" fill="none" stroke="var(--heat)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="sparkdot" cx="120" cy="4" r="3" fill="var(--heat)"/>
+            </svg>
+            <div class="cp">+50%</div><div class="ce">record Jan 2024</div>
+          </div>
+        </div>
+        <div class="cfoot">And the same mechanism hit robusta coffee (doubled), sunflower oil (+56%), Japanese rice (+48%), Indian potatoes (+81%) and Korean cabbage (+70%) — each traced to a specific, attributable weather extreme in 2022–24.</div>
+      </div>
+      <p>For the world's largest food companies, this isn't weather — it's the central line on the P&amp;L, absorbed in margins or passed to the consumer. It's why "just-in-time" sourcing is giving way to a costlier "just-in-case" model of stockpiles and diversified origins.</p>
+    </div>
+
+    <div class="block reveal">
+      <h3>And it's being priced as permanent</h3>
+      <p>The tell that this is structural, not a run of bad luck: central banks now model it. The European Central Bank finds extreme heat raises food inflation <b>persistently for a year</b> after the event, and projections put "climateflation" at up to <b>3 percentage points on annual food inflation by 2035</b>. The volatility isn't reverting to a calm baseline — it's becoming the baseline. A risk premium, permanently repriced into the cost of eating.</p>
+    </div>
+
+    <div class="block reveal">
+      <h3>The other number that needs no translation</h3>
+      <p>Food is the bill you pay weekly; insurance is the one you pay annually — and it's the first place most households see climate priced explicitly, whether or not anyone calls it that. US premiums rose <b>24% from 2021 to 2024</b>, 11 points above inflation. Behind that average sit three physical threats, each now traceable to a specific event and a specific price.</p>
+      <div class="cards">
+        <div class="card"><div class="ct">Fire · Los Angeles, Jan 2025</div><div class="cb">$45bn</div><p>The Palisades and Eaton fires — 37,469 acres, the costliest in California history. State Farm took $7.6bn in losses and won a <b>17% rate hike</b>. Insurers of last resort (the FAIR plan) jumped from 1.7% of the market in 2015 to 32.6% in high-risk counties.</p></div>
+        <div class="card"><div class="ct">Coast · Florida tidal flooding</div><div class="cb">+352%</div><p>"Sunny-day" tidal flooding since 2000, as seas rise ~1 inch every 3 years. The federal flood program is <b>$25bn in the red</b> from decades of underpriced risk — and erosion cuts some undeveloped beaches back half a metre a year.</p></div>
+        <div class="card"><div class="ct">Storms · the surge multiplier</div><div class="cb">10×</div><p>At a third of 55 US coastal sites studied, sea-level rise alone turns today's <b>"100-year" storm surge into a 10-year event</b> by 2050 — before counting more intense storms. Buy a house on a 30-year mortgage and the maths changes under you.</p></div>
+        <div class="card"><div class="ct">Swiss Re · the macro view</div><div class="cb">−$23tn</div><p>Potential hit to global GDP by 2050 on current warming — up to a 14% loss. Europe −10.5%, France −13%. The same risk, scaled from the doorstep to the world economy.</p></div>
+      </div>
+      <p>None of this is a forecast a board can defer to 2050. It's repricing now — in withdrawn policies, in the migration out of flood-prone Florida zip codes, and in roughly <b>2 million US policies</b> cancelled or non-renewed over five years.</p>
+    </div>
+
+    <div class="block reveal">
+      <h3>The risk register tells the real story</h3>
+      <p>The clearest proof that the silence is cosmetic: the people whose job is to price danger rank it at the very top. In the WEF's Global Risks survey, extreme weather slipped to #4 over a two-year horizon — but stands at <b>#1 over ten years</b>, where it's led since 2017. Short-term talk fades; long-term risk doesn't.</p>
+      <div class="dspark heat">
+        <div class="dl"><span class="dlabel">Global temperature anomaly</span><span class="dunit">°C above pre-industrial</span></div>
+        <svg viewBox="0 0 240 64" preserveAspectRatio="none" aria-label="Temperature rising from 1.0C to 1.55C crossing the 1.5C line.">
+          <line x1="4" y1="16.2" x2="236" y2="16.2" stroke="var(--heat)" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.5"/>
+          <polyline class="sparkline" pathLength="1" points="4,60 27,58 50,51.9 74,58 97,49.8 120,41.7 143,47.8 166,43.7 190,16.2 213,4 236,11.1" fill="none" stroke="var(--heat)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="sparkdot" cx="213" cy="4" r="3" fill="var(--heat)"/>
+        </svg>
+        <div class="df"><span class="a">2015 → 2024 · dashed = 1.5°C</span><span class="b">1.0 → 1.55°C peak</span></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3>And the bill increasingly arrives wet, not just hot</h3>
+      <p>One blind spot runs through all of this: <b>water</b>, and the broader shift from cutting emissions to surviving them. The sustainability budget is no longer only about <em>transition</em> — clean power, lower carbon — but about <em>adaptation</em>: heat-proofing, flood defence, backup power, crop substitution, and water resilience. The new spend keeps the business physically operable. And water is where it bites hardest: UN projections show <b>global freshwater demand could outrun supply by 40% by 2030</b>, yet corporate water disclosure lags climate disclosure badly. For semiconductors, food, beverage, apparel, agriculture and data centres, water isn't an ESG theme — it's permission to operate. The climate bill now arrives wet or dry: flood, drought, water stress, cooling demand, irrigation failure.</p>
+    </div>
+
+    <div class="heatpulse reveal">
+      <div class="bar"></div>
+      <div class="ht">In Turin, heat-stressed underground cabling triggered repeated blackouts — the grid itself buckling. <b>"That should have been a wake-up call,"</b> one scientist said of an earlier record, <b>"but clearly someone hit snooze."</b>
+      <span class="s">Mappr; CNN — June 2026</span></div>
+    </div>
+  </section>
+
+  <!-- CH 3: THE MINDSET -->
+  <section class="chapter mindset" id="mindset">
+    <div class="chead reveal">
+      <div class="chicon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--corp-deep)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 8 16 8"/></svg></div>
+      <div class="clabel">Chapter 03 · The Mindset — how the ideas mutated</div>
+      <h2>Ideas don't die. They <em>mutate</em>.</h2>
+      <p class="cintro">Every consumer idea of the last decade followed one arc: born idealistic, hit a wall of cost or contradiction, and came back recast in harder economic terms. Virtue became value. The hippie didn't return in tie-dye — they returned in a spreadsheet.</p>
+    </div>
+
+    <div class="matrix reveal">
+      <div class="mhead">
+        <div class="ms"></div>
+        <div class="mb born">As they were born · ~2019</div>
+        <div class="mb became">What they became · 2026</div>
+      </div>
+      <div class="mrow">
+        <div class="ms">Recycling</div>
+        <div class="mc born">Recycle our way out. Close the loop.</div>
+        <div class="mc became">Reborn as <b>"circularity"</b> — design waste out. Harder, quieter.</div>
+      </div>
+      <div class="mrow">
+        <div class="ms">Fast fashion</div>
+        <div class="mc born">Beat it with <b>shame</b> — the Shein haul as villain.</div>
+        <div class="mc became">Shame failed; <b>law stepped in</b>. France's Senate passed it <span class="d">337–1</span>: an eco-tax rising to €10/item by 2030, plus an ad ban and fines for false claims.</div>
+      </div>
+      <div class="mrow">
+        <div class="ms">Secondhand</div>
+        <div class="mc born">Thrift and refurb reframed as <b>virtuous</b>.</div>
+        <div class="mc became">Back Market: <span class="d">€3bn</span>, <span class="d">17m</span> users, profitable. Yet Yale found resale shoppers <b>buy more new too</b>.</div>
+      </div>
+      <div class="mrow">
+        <div class="ms">EVs</div>
+        <div class="mc born">The clean replacement. <b>Go all-electric.</b></div>
+        <div class="mc became">A <b>great divergence</b>: <span class="d">25%</span> of new cars globally, China <span class="d">53%</span>, US stalled at <span class="d">10%</span>; <span class="d">$65bn</span> in writedowns.</div>
+      </div>
+      <div class="mrow">
+        <div class="ms">Brands</div>
+        <div class="mc born">Activists. Patagonia's "Not Mars" murals — <em>save our home planet</em>.</div>
+        <div class="mc became"><b>Quiet credibility</b> — prove it in the supply chain, don't preach it.</div>
+      </div>
+      <div class="mrow">
+        <div class="ms">Consumers</div>
+        <div class="mc born">The <b>conscious consumer</b> votes with their wallet.</div>
+        <div class="mc became"><b>Underconsumption.</b> "Deinfluencing" up <span class="d">158%</span> — buying less, driven as much by budgets as by values.</div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3>The say-do gap is real — and it's about money, not hypocrisy</h3>
+      <p><b>78%</b> of consumers say sustainability matters; sustainable options hold roughly <b>17%</b> of the market. The gap isn't hypocrisy: 61% say sustainable choices are simply too expensive, and the premium shoppers will pay (~10%) is a third of what's charged (~28%).</p>
+    </div>
+
+    <div class="block reveal">
+      <p>The pattern across all six: the 2010s framing was moral; the 2026 framing is financial. And that shift — paradoxically — made the ideas more durable, not less. A virtue can be dropped when the mood changes. A number on a spreadsheet is harder to argue with.</p>
+    </div>
+  </section>
+
+  <!-- CH 4: THE VOICES -->
+  <section class="chapter voices-ch" id="voices-ch">
+    <div class="chead reveal">
+      <div class="chicon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v4c0 2-1.5 3.5-3.5 4"/><path d="M15 7h4v4c0 2-1.5 3.5-3.5 4"/></svg></div>
+      <div class="clabel">Chapter 04 · The Voices — what the writers say</div>
+      <h2>What the writers are <em>saying</em></h2>
+      <p class="cintro">The essayist, the policy authors, the campaigner, the economist — and the novelists and artists who refuse to go quiet. Different registers, converging on the same observation from different directions: the words may be leaving the boardroom, but not the culture.</p>
+    </div>
+
+    <div class="block reveal">
+      <h3>Why the words retreat</h3>
+      <p>The thinkers who've watched this longest agree the silence isn't an accident — it's structural. Elizabeth Kolbert, <em>The New Yorker</em>'s Pulitzer-winning climate writer, has argued for two decades that the subject <b>resists narration</b>: its scale and slowness defeat the stories we try to build around it, so de-narration is simply the path of least resistance. The economist Gernot Wagner draws the same conclusion from the other end — the money has already decided what the language is still nervous to say, because the technological and economic forces "point in one and only one direction." Politics swings; capital compounds. And Klein &amp; Thompson's 2025 bestseller <em>Abundance</em> names the gap precisely: "We say we want to save the planet, then quietly decline to build what saving it requires." Stated value, built reality — the space between them is this whole piece's spine.</p>
+    </div>
+
+    <div class="block reveal">
+      <h3>The cost of the hush</h3>
+      <p>Bill McKibben put numbers on what the silence does. Climate coverage fell <b>32% online</b> and <b>35% on TV</b> in a single year, against flat-to-rising public concern — and one Democratic think-tank report was titled, almost unbelievably, "The First Rule About Solving Climate Change: Don't Say Climate Change." The danger isn't just lost airtime; it's that quiet reads as consensus that no one cares.</p>
+      <blockquote class="dq heat">
+        Keeping quiet about climate leads people to think they're alone in their fears.
+        <cite>— Bill McKibben, 2026</cite>
+      </blockquote>
+    </div>
+
+    <div class="block reveal">
+      <h3>But the culture refuses to go quiet</h3>
+      <p>The words may be leaving the boardroom, but not the culture — and that's the tell. As "ESG" vanishes from earnings calls, climate fiction is <b>surging</b>: by one estimate cli-fi grew to roughly <b>3.5% of all books published in 2025</b>, novelists doing what spreadsheets can't — Stephen Markley's <em>The Deluge</em> imagined a scene so close to the January 2025 Los Angeles fires that readers were unnerved. The artists are louder still: Olafur Eliasson, who once melted Greenland's glacial ice in public squares so passers-by could touch the crisis, debuts <em>A Symphony of Disappearing Sounds for the Great Salt Lake</em> in spring 2026. Where the corporate world reaches for euphemism, writers and artists reach for the opposite — the most vivid, unavoidable language they can find. They are, in Kolbert's terms, narrating the thing that resists narration, and refusing to stop.</p>
+    </div>
+  </section>
+
+  <!-- CH 5: THE PLAYBOOK -->
+  <section class="chapter playbook" id="playbook">
+    <div class="chead reveal">
+      <div class="chicon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cons-deep)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a0 0 0 0 1 0 0H5z"/><path d="M14 4v5h5"/><path d="M9 13l2 2 4-4"/></svg></div>
+      <div class="clabel">Chapter 05 · The Playbook — so what do you actually do?</div>
+      <h2>If you're in marketing, the brief just <em>changed</em></h2>
+      <p class="cintro">Here's the uncomfortable part for anyone who has to act on this. The instinct, reading all of the above, is "so we should talk about sustainability more." That's exactly wrong. The thing that's dying isn't the work — it's the <em>old marketing playbook</em>: the loud green claim, the purpose campaign, the glossy ESG report. What replaces it is quieter, more concrete, and far harder to argue with.</p>
+    </div>
+
+    <div class="block reveal">
+      <h3>The shift, in one table</h3>
+      <p>Every row is the same move: from narrating virtue to evidencing value. Stop selling the halo; start proving the number.</p>
+      <div class="shift">
+        <div class="shead old">The old playbook (fading)</div>
+        <div class="shead new">The new playbook (working)</div>
+        <div class="scell old"><s>"We're on a journey to net zero."</s> Aspirational, unfalsifiable, legally exposed.</div>
+        <div class="scell new"><b>Specific, dated, verifiable claims.</b> "This costs 12% less to run." A number a regulator and a customer can both check.</div>
+        <div class="scell old"><s>The standalone purpose campaign.</s> The values film no one asked for.</div>
+        <div class="scell new"><b>Sustainability folded into the core benefit.</b> Sell the EV on running cost, the refurb on price, the heat pump on the bill.</div>
+        <div class="scell old"><s>Green as a premium you charge for.</s> Asking the customer to pay extra to feel good.</div>
+        <div class="scell new"><b>Green as the cheaper, better default.</b> Where it's now genuinely the value option, lead with value — let virtue ride along.</div>
+        <div class="scell old"><s>The vocabulary arms race.</s> "ESG", "purpose-led", "conscious" — words now read as risk.</div>
+        <div class="scell new"><b>Plain language about real things.</b> Durability, repairability, lower cost, supply security. Say what you mean.</div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3>Why the words fell: the claim got legally dangerous</h3>
+      <p>Part of the silence isn't cultural or political — it's legal. Big green language now creates liability, and that has split the regulatory map into the same "words down, rules up" shape as everything else. In the US, the <b>SEC voted in 2026 to rescind its federal climate-disclosure rule</b> — the loud mandate retreating. But the obligation didn't vanish; it fragmented and hardened. <b>California still requires emissions reporting</b> (Scope 1 and 2 from 2026, Scope 3 from 2027), the EU's CSRD and the EU's move against offset-based claims still bite for anyone operating there, and roughly <b>47% of annual filings already carry climate language</b> regardless of mandate. The net effect: sustainability isn't becoming less important. It's becoming <em>less copywritable</em> — the vague boast is now a legal risk, and the verifiable number is the safe harbour.</p>
+    </div>
+
+    <div class="block reveal">
+      <h3>Why "go quiet and prove it" beats "go loud"</h3>
+      <p>Three forces make the new playbook the safer bet. <b>Regulation:</b> from France fining vague green claims to the EU restricting offset-based ones, the era of the unfalsifiable boast is ending, so specificity is now a legal moat, not just good copy. <b>The say-do gap:</b> 78% of consumers say sustainability matters but ~17% buy it — because the premium is too high, so the winning move is to remove the premium, not amplify the message. <b>Trust:</b> after a decade of greenwash, the loud claim is discounted on arrival; the quiet, provable one compounds.</p>
+    </div>
+
+    <div class="block reveal">
+      <h3>Seven cases, two outcomes</h3>
+      <p>Strip the examples down and they fall into two camps — not by size or sector, but by one thing: whether they made their sustainability <em>legible</em>. Some verified it and put the proof where it can be read. Some left their impact — an advantage or a cost — unmeasured and unread. That's the whole divide a machine-readable world cares about, right down to the industry building the machine.</p>
+
+      <div class="casegroup right">
+        <div class="grouphead"><span class="gtag good">Got it right</span> Verified it — and made the proof discoverable</div>
+        <div class="cases">
+          <div class="case">
+            <div class="cbrand">Patagonia <span class="csit">· the claim, verified</span> <span class="cstatus">● Passed</span></div>
+            <p>Sustainability is a commitment <b>layered onto</b> the product, and Patagonia makes it legible: first California B Corp (2012), Fair Trade / Bluesign / Fair Labor certifications, facility-level supply-chain data published openly — names, addresses, coordinates — and a 2025 impact report that openly admits it has <em>not</em> yet hit its emissions targets. <span class="lesson">Verify it, publish it, shortfalls and all. The admission is what makes the rest credible.</span></p>
+          </div>
+          <div class="case">
+            <div class="cbrand">Tony's Chocolonely <span class="csit">· loud, because it can prove it</span> <span class="cstatus">● Passed</span></div>
+            <p>The clearest answer to greenhushing is a brand that refused it. Tony's stayed vocal through the quiet years — and earned the right by making every claim checkable. It's <b>B Corp (score 125, against a 50.9 median) and Fairtrade certified</b>, GPS-maps every farm it sources from, and runs a digital bean tracker. The numbers are independently grounded: satellite analysis of <b>29,326 farms</b> verified 99.6% of its supply chain deforestation-free, with emissions 87–95% below other cocoa from the same regions, and it topped an external industry scorecard at 91%. <span class="lesson">The way to stay loud without greenwashing is to be verifiable to the decimal. Proof earns volume.</span></p>
+          </div>
+          <div class="case">
+            <div class="cbrand">Migros <span class="csit">· rates every SKU, even the bad ones</span> <span class="cstatus">● Passed</span></div>
+            <p>The Swiss retailer puts a verified one-to-five-star sustainability rating — its <b>M-Check</b> — on the packaging of its ~250 own brands, scoring climate footprint and animal welfare per product. The methodology is externally reviewed and sample-tested by myclimate; its corporate targets are SBTi-verified. And it shows the ugly scores: under the motto "we are not 100% sustainable, but 100% transparent," a cut of beef earns just one climate star, openly. <span class="lesson">Transparency means publishing the one-star products too. Honesty at SKU level is the most machine-credible signal there is.</span></p>
+          </div>
+          <div class="case">
+            <div class="cbrand">Back Market <span class="csit">· sustainable at its core — and proves it</span> <span class="cstatus">● Passed</span></div>
+            <p>Here sustainability isn't bolted on — it's the <b>business model itself</b>: refurbished electronics are structurally lower-impact than new. The intuition is that this speaks for itself. It doesn't, not to a machine. So Back Market does the work anyway: B Corp certified (score 93.2), claims grounded in an independent lifecycle study by France's environmental agency ADEME, and the CO₂ avoided shown <b>on every product page</b> (~91% less than new), using deliberately conservative scenarios. <span class="lesson">Being green by default earns nothing until the saving is quantified, verified and published. Structure still has to be made legible.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="casegroup wrong">
+        <div class="grouphead"><span class="gtag bad">Got it wrong</span> Left the impact — good or bad — unmeasured and unread</div>
+        <div class="cases">
+          <div class="case">
+            <div class="cbrand">Ecover <span class="csit">· the proof, allowed to lapse</span> <span class="cstatus">● Lapsed</span></div>
+            <p>The original 1979 eco-brand, now owned by SC Johnson, <b>quietly let its B Corp certification lapse</b> — by late 2025 neither Ecover nor sister-brand Method appeared in the B Corp directory. And research names a subtler version of the trap, "greenhushing": many firms keep certifications for B2B validation but never surface them to consumers — proof filed in a drawer. <span class="lesson">A credential you drop, or never publish, counts to the new reader as no credential at all.</span></p>
+          </div>
+          <div class="case">
+            <div class="cbrand">The local berry stall <span class="csit">· the everyday version</span> <span class="cstatus">● Unmeasured</span></div>
+            <p>You don't have to be a global brand for this to bite. Sell <b>"locally grown" berries</b> and you've made the produce-aisle version of "committed to a sustainable future": warm, intuitive, and to a machine, unmeasurable. Worse, the assumption can be wrong — a heated local greenhouse can out-emit an open-field berry shipped in, because most of a food's footprint is in how it's grown, not how far it travels. The fix: quantify what "local" actually means — grown 30 miles away, open-field, in season, X% lower footprint than the import — and back it with a recognised standard. <span class="lesson">A real advantage you haven't measured is just an adjective. Even "local" has to be proven.</span></p>
+          </div>
+          <div class="case">
+            <div class="cbrand">The AI industry <span class="csit">· the assessor that won't disclose</span> <span class="cstatus">● Undisclosed</span></div>
+            <p>The sharpest case is the one building the machine reader itself. AI is the largest new energy force in this whole piece — yet the companies behind it disclose almost nothing about its environmental cost. The 2025 Stanford Foundation Model Transparency Index found <b>10 of 13 major AI firms — including OpenAI, Anthropic, Google and xAI — disclosed none of the key metrics</b> (energy, carbon, water); the average score was 40/100. Only OpenAI and Google have put out rough per-query figures (~0.34 and ~0.24 watt-hours), as blog posts, not audited data — and almost no provider shows a user the cost of the query they just ran. <span class="lesson">The industry whose models now grade everyone else's disclosure is itself failing the test. Building the assessor doesn't exempt you from being assessed.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <p>And Back Market shows why independent verification matters most exactly where the story is strongest: a 2026 study in <em>Nature</em> found refurbished phones displace only ~0.40 new devices, not one-for-one, because resale shortens how long people keep a handset — trimming the real-world saving. The honest, verified number is lower than the easy headline. That's not a weakness in the case for verification; it's the entire point of it.</p>
+    </div>
+
+    <div class="block panel reveal">
+      <h3>And now the assessor is often a machine</h3>
+      <p>Increasingly, investors, regulators and procurement teams point an LLM at a company's disclosures and ask it to judge them — and the research says it works. On greenwashing detection, <b>the best models match trained human analysts</b> given a clear rubric; one study graded nearly 20,000 company-years of climate disclosures. And what they flag is exactly the new playbook: <b>vague, unmeasurable language and missing targets</b>. A dated, verifiable number reads as credible; "committed to a sustainable future" reads as a red flag.</p>
+      <p>But here's the finding that answers the silence question directly. These systems carry a persistent bias — <b>more disclosure correlates with higher scores</b> — because they're trained on human analysts who reward companies that communicate. So self-asserted credentials aren't enough, and silence is worse: "we're more efficient," even when it's structurally true as it is for Back Market, is just the unmeasurable claim the model discounts until an independent source corroborates it. The quiet, virtuous supply chain doesn't lose because it's worse. To a reader that can only weigh what it can find, <b>it isn't there.</b></p>
+    </div>
+
+    <div class="block reveal">
+      <p class="closer">Which flips the whole thing on its head. Verification stops being a cost to manage and becomes an advantage to chase — and it needn't be elitist: where one grower can't afford it, a cooperative can pool the cost and certify the group, as Fairtrade has for decades. We've gone from greenwashing to greenhushing; the next turn runs the other way. If your sustainability is real, the machine age is no time to keep it covered up. The work was never the problem. The talk was.</p>
+      <div class="takeaway reveal">
+        <div class="tk">The one-line brief</div>
+        <p>Saying you're greener isn't enough — to the new reader, an unverified claim barely registers. <em>Get it certified, get it audited, and publish the proof.</em> The era of <em>talking</em> about sustainability is ending; the era of <em>proving</em> it has just begun.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a class="top" id="backtotop">↑ Back to the argument</a>
+    <div class="fline">The Boardroom Sensemaker · Built from reporting and data, June 2026</div>
+    <div class="sources">Sources: The Observer (Boardroom Sensemaker) · PwC Voice of the Consumer · Bain &amp; Company · BloombergNEF · Copernicus / NASA · The Conference Board / ESGAUGE · FactSet · Ember / Electrek · Brookings · Swiss Re · WEF Global Risks · Kotz et al. / ECB (food-price study) · World Bank Commodity Markets · ECIU · State Farm / CA Dept of Insurance · Union of Concerned Scientists · NOAA / sealevelrise.org · Back Market · Yale E360 · Frontier Climate · Y Combinator · Tech Nation (UK) · TechCabal / Axcel Africa · Silicon Valley Bank (climate-tech) · <em>Abundance</em> (Klein &amp; Thompson, 2025) · Bill McKibben, "The Crucial Years" · The Lancet Planetary Health &amp; TIME (youth climate survey) · Yale Climate Connections &amp; Fresh Energy (cli-fi) · The Art Newspaper (Eliasson) · arXiv / EMNLP &amp; Business Strategy and the Environment (LLM ESG-assessment research, 2025–26) · Stanford Foundation Model Transparency Index 2025 · SEC / Federal Register &amp; California SB 253 (climate-disclosure rules) · Reuters / UN (corporate water risk) · B Lab · Ethical Consumer · Be Slavery Free (Chocolate Scorecard) · Tony's Open Chain / IIED (Tony's Chocolonely) · Migros M-Check / myclimate (verified product rating) · Better Trail / Ecolife (brand sustainability profiles) · GlobeScan / BBMG. Figures reflect the most recent available reporting; some consumer-phase dates are approximate ranges. Several early-decade sparkline points are reconstructed from endpoint data and shown as directional trends.</div>
+  </footer>
+</div>
+
+<script>
+  // Progress bar + scroll-driven reveal fallback (resilient to throttled IntersectionObserver)
+  var prog = document.getElementById('progress');
+  function checkReveals() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92 && r.bottom > 0) forceVisible(el);
+    });
+  }
+  function onScroll() {
+    var h = document.documentElement;
+    var pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+    prog.style.width = pct + '%';
+    checkReveals();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+
+  // Reveal observer (bulletproof: low threshold, unobserve, force-fallback)
+  function forceVisible(el) {
+    el.classList.add('in');
+    var f = el.querySelector('.bf');
+    if (f && el.dataset.pct) f.style.width = el.dataset.pct + '%';
+    if (el.classList.contains('brow') && el.dataset.pct) {
+      var bf = el.querySelector('.bf'); if (bf) bf.style.width = el.dataset.pct + '%';
+    }
+  }
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { forceVisible(e.target); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.01, rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el, i) {
+    el.style.transitionDelay = (Math.min(i % 5, 4) * 0.07) + 's';
+    io.observe(el);
+  });
+  requestAnimationFrame(function() {
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) forceVisible(el);
+    });
+  });
+  setTimeout(function() {
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.2) forceVisible(el);
+    });
+  }, 1200);
+  onScroll();
+
+  // Chapter nav + TOC preview: smooth scroll
+  var navButtons = Array.prototype.slice.call(document.querySelectorAll('#chapnav button'));
+  var allJump = Array.prototype.slice.call(document.querySelectorAll('#chapnav button, .tocitem'));
+  allJump.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var t = document.getElementById(btn.dataset.target);
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  var chapters = navButtons.map(function(b){ return document.getElementById(b.dataset.target); });
+  var cio = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        var id = e.target.id;
+        navButtons.forEach(function(b){ b.classList.toggle('active', b.dataset.target === id); });
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '-40% 0px -50% 0px' });
+  chapters.forEach(function(c){ if (c) cio.observe(c); });
+
+  document.getElementById('backtotop').addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
